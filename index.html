@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Narpavi Beauty Parlour | Swamimalai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#FFFAF5] text-[#4A4238] overflow-x-hidden selection:bg-[#B8860B] selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 backdrop-blur-lg bg-white/70 border-b border-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-5 flex justify-between items-center">
+            <div class="flex flex-col group cursor-pointer">
+                <span class="text-xl lg:text-2xl font-serif tracking-[0.2em] uppercase text-[#B8860B] group-hover:tracking-[0.25em] transition-all duration-300">Sri Narpavi</span>
+                <span class="text-[10px] tracking-[0.4em] uppercase text-gray-400 -mt-1">Beauty Parlour</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-10 text-xs font-semibold uppercase tracking-[0.2em]">
+                <a href="#home" class="nav-link" data-key="nav_home">Home</a>
+                <a href="#about" class="nav-link" data-key="nav_about">About</a>
+                <a href="#services" class="nav-link" data-key="nav_services">Services</a>
+                <a href="#gallery" class="nav-link" data-key="nav_gallery">Gallery</a>
+                <a href="#contact" class="nav-link" data-key="nav_contact">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button id="lang-toggle" class="px-5 py-1.5 border border-[#B8860B]/30 text-[#B8860B] rounded-full text-[10px] font-bold tracking-widest hover:bg-[#B8860B] hover:text-white hover:border-[#B8860B] transition-all duration-500 uppercase">
+                    தமிழ்
+                </button>
+                <button class="md:hidden text-[#B8860B]" id="mobile-menu-btn" aria-label="Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white/98 z-[60] flex flex-col items-center justify-center space-y-8 text-2xl font-serif translate-x-full transition-transform duration-700 ease-in-out">
+            <button class="absolute top-6 right-8 text-[#B8860B]" id="close-menu" aria-label="Close">
+                <i data-lucide="x" class="w-10 h-10"></i>
+            </button>
+            <a href="#home" class="mobile-nav-link text-[#B8860B] hover:scale-110 transition-transform" data-key="nav_home">Home</a>
+            <a href="#about" class="mobile-nav-link text-[#B8860B] hover:scale-110 transition-transform" data-key="nav_about">About</a>
+            <a href="#services" class="mobile-nav-link text-[#B8860B] hover:scale-110 transition-transform" data-key="nav_services">Services</a>
+            <a href="#gallery" class="mobile-nav-link text-[#B8860B] hover:scale-110 transition-transform" data-key="nav_gallery">Gallery</a>
+            <a href="#contact" class="mobile-nav-link text-[#B8860B] hover:scale-110 transition-transform" data-key="nav_contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://r2-bucket.flowith.net/f/55e481c66c5f42ce/beauty_parlour_interior_hero_image_index_0%404096x2286.jpeg" 
+                 class="w-full h-full object-cover" alt="Luxury Salon Interior" id="hero-img">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/60"></div>
+        </div>
+        <div class="relative z-10 text-center text-white px-6 max-w-4xl">
+            <h1 class="text-5xl md:text-8xl font-serif mb-6 opacity-0 translate-y-12" id="hero-title" data-key="hero_tagline">Where Tradition Meets Elegance</h1>
+            <p class="text-base md:text-lg font-light tracking-[0.3em] uppercase mb-10 opacity-0 translate-y-12" id="hero-subtitle" data-key="hero_welcome">Experience the finest beauty care in Swamimalai</p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center opacity-0 translate-y-12" id="hero-cta">
+                <a href="#services" class="px-10 py-4 bg-white text-black font-semibold tracking-widest text-xs hover:bg-[#B8860B] hover:text-white transition-all duration-500 shadow-xl" data-key="btn_services">VIEW SERVICES</a>
+                <a href="https://wa.me/919786740925" target="_blank" class="px-10 py-4 bg-transparent border border-white/50 backdrop-blur-sm text-white font-semibold tracking-widest text-xs hover:bg-white hover:text-black transition-all duration-500" data-key="btn_book">BOOK NOW</a>
+            </div>
+        </div>
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <i data-lucide="chevron-down" class="text-white w-6 h-6"></i>
+        </div>
+    </section>
+
+    <!-- Highlights Banner -->
+    <section class="py-14 bg-[#B8860B] text-white shadow-2xl relative z-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="flex items-center justify-center md:justify-start space-x-6 group">
+                <div class="p-3 border border-white/20 rounded-full group-hover:bg-white/10 transition-colors">
+                    <i data-lucide="star" class="w-7 h-7 text-yellow-300"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-serif">4.8/5</p>
+                    <p class="text-[10px] uppercase tracking-widest opacity-80" data-key="high_rating">Rated for Excellence</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-center space-x-6 group">
+                <div class="p-3 border border-white/20 rounded-full group-hover:bg-white/10 transition-colors">
+                    <i data-lucide="sparkles" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-serif" data-key="high_expert_title">Expert Work</p>
+                    <p class="text-[10px] uppercase tracking-widest opacity-80" data-key="high_expert_desc">Professional Salon</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-center md:justify-end space-x-6 group">
+                <div class="p-3 border border-white/20 rounded-full group-hover:bg-white/10 transition-colors">
+                    <i data-lucide="clock" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-serif">6:00 – 22:00</p>
+                    <p class="text-[10px] uppercase tracking-widest opacity-80" data-key="high_timing">Daily Availability</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            <div class="relative reveal-left">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-[#F5E6D3]/30 -z-10 rounded-full blur-3xl"></div>
+                <div class="relative overflow-hidden group rounded-sm shadow-2xl">
+                    <img src="https://r2-bucket.flowith.net/f/ec2ab16085426512/south_indian_bride_portrait_index_1%404096x4096.jpeg" 
+                         alt="Bridal Beauty" class="w-full h-[650px] object-cover transition-transform duration-[2000ms] group-hover:scale-110">
+                    <div class="absolute inset-0 ring-1 ring-inset ring-black/10"></div>
+                </div>
+                <div class="absolute -bottom-8 -right-8 bg-[#B8860B] p-8 hidden md:block animate-pulse-slow">
+                     <p class="text-white text-xs tracking-widest uppercase font-bold">10+ Years Experience</p>
+                </div>
+            </div>
+            <div class="space-y-10 reveal-right">
+                <div class="space-y-4">
+                    <span class="text-[#B8860B] font-bold tracking-[0.4em] text-xs uppercase block" data-key="about_label">Our Story</span>
+                    <h2 class="text-4xl md:text-6xl font-serif leading-[1.1] text-[#2D241E]" data-key="about_title">Crafting Beauty with Heart and Heritage</h2>
+                </div>
+                <p class="text-lg leading-relaxed text-gray-500 font-light" data-key="about_text">
+                    Located in the heart of Swamimalai, Sri Narpavi Beauty Parlour is built on the foundation of trust and friendly service. We believe that beauty care is more than just a service; it is an experience.
+                </p>
+                <div class="pt-10 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-10">
+                    <div class="flex items-start space-x-4">
+                        <i data-lucide="heart-handshake" class="text-[#B8860B] w-6 h-6 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-sm tracking-widest uppercase text-[#2D241E] mb-2" data-key="about_stat_1">Friendly</h4>
+                            <p class="text-xs text-gray-400 uppercase tracking-widest" data-key="about_stat_1_desc">Customer-first approach</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <i data-lucide="award" class="text-[#B8860B] w-6 h-6 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-sm tracking-widest uppercase text-[#2D241E] mb-2" data-key="about_stat_2">Expert</h4>
+                            <p class="text-xs text-gray-400 uppercase tracking-widest" data-key="about_stat_2_desc">Trained professionals</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-32 bg-[#FFFAF5]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-24 reveal-up">
+                <span class="text-[#B8860B] font-bold tracking-[0.5em] text-xs uppercase block mb-6" data-key="services_label">Our Services</span>
+                <h2 class="text-4xl md:text-5xl font-serif" data-key="services_title">Personalized Care For You</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+                <!-- Service Cards -->
+                <div class="service-card reveal-up p-12 bg-white hover:bg-[#2D241E] hover:text-white transition-all duration-700 group cursor-default shadow-sm hover:shadow-2xl">
+                    <div class="w-14 h-14 border border-[#B8860B]/30 flex items-center justify-center mb-10 group-hover:bg-[#B8860B] group-hover:border-transparent transition-all">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-[#B8860B] group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif mb-6" data-key="s_waxing_title">Waxing</h3>
+                    <p class="text-gray-400 group-hover:text-gray-300 font-light leading-relaxed mb-8" data-key="s_waxing_desc">Achieve silky smooth skin with our gentle and effective treatments.</p>
+                </div>
+
+                <div class="service-card reveal-up p-12 bg-white hover:bg-[#2D241E] hover:text-white transition-all duration-700 group cursor-default shadow-sm hover:shadow-2xl" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 border border-[#B8860B]/30 flex items-center justify-center mb-10 group-hover:bg-[#B8860B] group-hover:border-transparent transition-all">
+                        <i data-lucide="flower" class="w-6 h-6 text-[#B8860B] group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif mb-6" data-key="s_facial_title">Facial</h3>
+                    <p class="text-gray-400 group-hover:text-gray-300 font-light leading-relaxed mb-8" data-key="s_facial_desc">Revitalize your glow with customized facials for your skin type.</p>
+                </div>
+
+                <div class="service-card reveal-up p-12 bg-[#2D241E] text-white shadow-2xl relative overflow-hidden group scale-105" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 p-4">
+                        <span class="text-[8px] tracking-[0.4em] uppercase font-bold text-[#B8860B]" data-key="s_special">Our Specialty</span>
+                    </div>
+                    <div class="w-14 h-14 bg-[#B8860B] flex items-center justify-center mb-10">
+                        <i data-lucide="gem" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif mb-6" data-key="s_bridal_title">Bridal Makeup</h3>
+                    <p class="text-gray-300 font-light leading-relaxed mb-8" data-key="s_bridal_desc">Look stunning on your big day with our traditional transformations.</p>
+                </div>
+
+                <div class="service-card reveal-up p-12 bg-white hover:bg-[#2D241E] hover:text-white transition-all duration-700 group cursor-default shadow-sm hover:shadow-2xl">
+                    <div class="w-14 h-14 border border-[#B8860B]/30 flex items-center justify-center mb-10 group-hover:bg-[#B8860B] group-hover:border-transparent transition-all">
+                        <i data-lucide="scissors" class="w-6 h-6 text-[#B8860B] group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif mb-6" data-key="s_hair_title">Haircut</h3>
+                    <p class="text-gray-400 group-hover:text-gray-300 font-light leading-relaxed mb-8" data-key="s_hair_desc">From classic trims to modern styles, crafted for your personality.</p>
+                </div>
+
+                <div class="service-card reveal-up p-12 bg-white hover:bg-[#2D241E] hover:text-white transition-all duration-700 group cursor-default shadow-sm hover:shadow-2xl" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 border border-[#B8860B]/30 flex items-center justify-center mb-10 group-hover:bg-[#B8860B] group-hover:border-transparent transition-all">
+                        <i data-lucide="eye" class="w-6 h-6 text-[#B8860B] group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif mb-6" data-key="s_threading_title">Threading</h3>
+                    <p class="text-gray-400 group-hover:text-gray-300 font-light leading-relaxed mb-8" data-key="s_threading_desc">Precision eyebrow shaping for a clean, sharp finish.</p>
+                </div>
+
+                <div class="service-card reveal-up p-12 bg-white hover:bg-[#2D241E] hover:text-white transition-all duration-700 group cursor-default shadow-sm hover:shadow-2xl" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 border border-[#B8860B]/30 flex items-center justify-center mb-10 group-hover:bg-[#B8860B] group-hover:border-transparent transition-all">
+                        <i data-lucide="heart" class="w-6 h-6 text-[#B8860B] group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif mb-6" data-key="s_treat_title">Beauty Treatments</h3>
+                    <p class="text-gray-400 group-hover:text-gray-300 font-light leading-relaxed mb-8" data-key="s_treat_desc">Skin and hair care treatments for long-lasting health.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 mb-20 text-center">
+            <h2 class="text-4xl md:text-5xl font-serif" data-key="gallery_title">Visual Journey</h2>
+            <div class="w-24 h-px bg-[#B8860B] mx-auto mt-8 opacity-50"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-4">
+            <div class="gallery-item overflow-hidden relative h-[500px] reveal-up group">
+                <img src="https://r2-bucket.flowith.net/f/dad362d7ff142339/spa_facial_treatment_service_index_2%404096x4096.jpeg" 
+                     class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" alt="Skin Treatment">
+            </div>
+            <div class="gallery-item overflow-hidden relative h-[500px] mt-12 reveal-up group" style="transition-delay: 150ms;">
+                <img src="https://r2-bucket.flowith.net/f/e8575df8692e8612/professional_hair_styling_salon_index_3%404096x4096.jpeg" 
+                     class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" alt="Hair Style">
+            </div>
+            <div class="gallery-item overflow-hidden relative h-[500px] reveal-up group" style="transition-delay: 300ms;">
+                <img src="https://r2-bucket.flowith.net/f/ec2ab16085426512/south_indian_bride_portrait_index_1%404096x4096.jpeg" 
+                     class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" alt="Traditional Bride">
+            </div>
+            <div class="gallery-item overflow-hidden relative h-[500px] mt-12 reveal-up group" style="transition-delay: 450ms;">
+                <img src="https://r2-bucket.flowith.net/f/55e481c66c5f42ce/beauty_parlour_interior_hero_image_index_0%404096x2286.jpeg" 
+                     class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" alt="Salon Ambiance">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contact" class="py-32 bg-[#F9F6F2]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            <div class="space-y-16 reveal-left">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-serif mb-8" data-key="contact_title">Visit Our Sanctuary</h2>
+                    <p class="text-lg text-gray-500 font-light" data-key="contact_desc">Ready for your transformation? Find us at our Swamimalai location or give us a call.</p>
+                </div>
+                
+                <div class="space-y-10">
+                    <div class="flex items-start space-x-8 group">
+                        <div class="w-14 h-14 bg-white flex items-center justify-center rounded-full shadow-lg group-hover:bg-[#B8860B] transition-colors duration-500">
+                            <i data-lucide="map-pin" class="text-[#B8860B] group-hover:text-white transition-colors"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[10px] uppercase tracking-[0.3em] text-[#B8860B] mb-2" data-key="c_address_label">Address</p>
+                            <p class="text-xl font-light" data-key="c_address_val">Main Road, Swamimalai, Kumbakonam, TN 612302</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-8 group">
+                        <div class="w-14 h-14 bg-white flex items-center justify-center rounded-full shadow-lg group-hover:bg-[#B8860B] transition-colors duration-500">
+                            <i data-lucide="phone" class="text-[#B8860B] group-hover:text-white transition-colors"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[10px] uppercase tracking-[0.3em] text-[#B8860B] mb-2" data-key="c_phone_label">Call Us</p>
+                            <a href="tel:09786740925" class="text-xl font-light hover:text-[#B8860B] transition-colors">097867 40925</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-8 group">
+                        <div class="w-14 h-14 bg-white flex items-center justify-center rounded-full shadow-lg group-hover:bg-[#B8860B] transition-colors duration-500">
+                            <i data-lucide="clock" class="text-[#B8860B] group-hover:text-white transition-colors"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[10px] uppercase tracking-[0.3em] text-[#B8860B] mb-2" data-key="c_hours_label">Hours</p>
+                            <p class="text-xl font-light" data-key="c_hours_val">Everyday: 6:00 AM – 10:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="h-[600px] w-full bg-gray-200 shadow-3xl overflow-hidden rounded-sm relative reveal-right">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31347.737558397305!2d79.3000!3d10.9500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a553259e87900b9%3A0xc3c9454848074d6b!2sSwamimalai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#2D241E] text-white py-24 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#B8860B] to-transparent opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="mb-16">
+                <span class="text-4xl font-serif tracking-[0.3em] uppercase text-[#B8860B]">Sri Narpavi</span>
+                <p class="text-[10px] tracking-[0.5em] uppercase opacity-40 mt-3">Beauty Parlour</p>
+            </div>
+            <div class="flex justify-center space-x-10 mb-16">
+                <a href="#" class="w-12 h-12 flex items-center justify-center border border-white/10 rounded-full hover:border-[#B8860B] hover:text-[#B8860B] transition-all duration-300"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="w-12 h-12 flex items-center justify-center border border-white/10 rounded-full hover:border-[#B8860B] hover:text-[#B8860B] transition-all duration-300"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="mailto:info@srinarpavi.com" class="w-12 h-12 flex items-center justify-center border border-white/10 rounded-full hover:border-[#B8860B] hover:text-[#B8860B] transition-all duration-300"><i data-lucide="mail" class="w-5 h-5"></i></a>
+            </div>
+            <p class="text-[10px] tracking-[0.2em] opacity-30 uppercase" data-key="footer_copy">© 2026 Sri Narpavi Beauty Parlour. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919786740925" target="_blank" class="fixed bottom-10 right-10 z-[100] bg-[#25D366] text-white p-5 rounded-full shadow-2xl hover:scale-110 transition-all duration-500 flex items-center group overflow-hidden active:scale-95">
+        <span class="max-w-0 group-hover:max-w-xs transition-all duration-700 ease-in-out whitespace-nowrap overflow-hidden mr-0 group-hover:mr-4 text-sm font-bold tracking-wider" data-key="wa_book">Book Appointment now</span>
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
